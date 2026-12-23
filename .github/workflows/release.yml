@@ -39,24 +39,29 @@ jobs:
       - name: Build Release APK
         run: gradle assembleRelease --stacktrace
 
-      - name: Sign Release APK
+      - name: Align and Sign Release APK
         run: |
           UNSIGNED_APK="app/build/outputs/apk/release/app-release-unsigned.apk"
+          ALIGNED_APK="app-release-aligned.apk"
           SIGNED_APK="PixControl-release.apk"
-          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name "apksigner" | sort -V | tail -n 1)
+          BUILD_TOOLS_DIR=$(find "$ANDROID_HOME/build-tools" -maxdepth 1 -mindepth 1 | sort -V | tail -n 1)
+          "$BUILD_TOOLS_DIR/zipalign" -p -f 4 "$UNSIGNED_APK" "$ALIGNED_APK"
           keytool -genkeypair -v \
             -keystore release.keystore \
             -alias pixcontrol \
             -keyalg RSA -keysize 2048 -validity 10000 \
             -storepass pixcontrol123 -keypass pixcontrol123 \
-            -dname "CN=PixControl, O=OpenSource, C=BR"
-          "$APKSIGNER" sign \
+            -dname "CN=PixControl, OU=Mobile, O=PixControl OpenSource, L=Sao Paulo, ST=SP, C=BR"
+          "$BUILD_TOOLS_DIR/apksigner" sign \
             --ks release.keystore \
             --ks-key-alias pixcontrol \
             --ks-pass pass:pixcontrol123 \
             --key-pass pass:pixcontrol123 \
+            --v1-signing-enabled true \
+            --v2-signing-enabled true \
+            --v3-signing-enabled true \
             --out "$SIGNED_APK" \
-            "$UNSIGNED_APK"
+            "$ALIGNED_APK"
 
       - name: Create GitHub Release
         env:

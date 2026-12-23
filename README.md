@@ -45,6 +45,8 @@ Aplicativo Android **open-source**, **100% offline-first** e com **consumo míni
 
 1. Baixe o arquivo **`PixControl-release.apk`** na página de [Releases](https://github.com/FelipeMzero/pix-control/releases/latest).
 2. Instale o APK no seu Android (minSdk 26 / Android 8.0+).
+   - **Aviso do Google Play Protect:** Como o app é distribuído fora da Play Store e utiliza `NotificationListenerService`, o Play Protect pode exibir um alerta ou bloqueio preventivo. Toque em **Mais detalhes → Instalar mesmo assim** (ou desative temporariamente *Play Store → Perfil → Play Protect → Configurações → Verificar apps com o Play Protect* e reative após instalar).
+   - **Android 13+ (Configuração restrita):** Se ao ativar a permissão de notificações aparecer *"Configuração restrita"*, vá em **Configurações → Apps → PixControl → menu ⋮ (canto superior direito) → Permitir configurações restritas**.
 3. Ao abrir o app, toque em **Ativar** no banner superior para conceder acesso às notificações ao **Leitor de Pix (PixControl)**.
 
 ---
