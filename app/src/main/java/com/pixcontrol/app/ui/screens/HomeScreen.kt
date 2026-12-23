@@ -11,13 +11,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowDownward
-import androidx.compose.material.icons.filled.ArrowUpward
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Link
-import androidx.compose.material.icons.filled.NotificationsActive
-import androidx.compose.material.icons.filled.NotificationsOff
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -35,8 +29,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.pixcontrol.app.R
 import com.pixcontrol.app.data.local.entity.DebtEntity
 import com.pixcontrol.app.data.local.entity.PixTransactionEntity
 import com.pixcontrol.app.data.local.entity.PixType
@@ -180,35 +176,43 @@ private fun ListenerStatusBanner(
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(24.dp),
         colors = CardDefaults.cardColors(
             containerColor = if (isEnabled) {
-                Color(0xFFD1FAE5)
+                MaterialTheme.colorScheme.primaryContainer
             } else {
-                Color(0xFFFEE2E2)
+                MaterialTheme.colorScheme.errorContainer
             }
         )
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(12.dp),
+                .padding(14.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
+            val contentColor = if (isEnabled) {
+                MaterialTheme.colorScheme.onPrimaryContainer
+            } else {
+                MaterialTheme.colorScheme.onErrorContainer
+            }
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.weight(1f)
             ) {
                 Icon(
-                    imageVector = if (isEnabled) Icons.Default.NotificationsActive else Icons.Default.NotificationsOff,
+                    painter = painterResource(
+                        if (isEnabled) R.drawable.ic_notifications_on else R.drawable.ic_notifications_off
+                    ),
                     contentDescription = null,
-                    tint = if (isEnabled) Color(0xFF065F46) else Color(0xFF991B1B)
+                    tint = contentColor
                 )
                 Column(modifier = Modifier.padding(start = 10.dp)) {
                     Text(
                         text = if (isEnabled) "Monitoramento Pix ativo" else "Permissão de notificações pendente",
                         fontWeight = FontWeight.Bold,
-                        color = if (isEnabled) Color(0xFF065F46) else Color(0xFF991B1B)
+                        color = contentColor
                     )
                     Text(
                         text = if (isEnabled) {
@@ -217,7 +221,7 @@ private fun ListenerStatusBanner(
                             "Ative o acesso às notificações para capturar Pix em segundo plano."
                         },
                         style = MaterialTheme.typography.bodySmall,
-                        color = if (isEnabled) Color(0xFF065F46) else Color(0xFF991B1B)
+                        color = contentColor
                     )
                 }
             }
@@ -269,7 +273,9 @@ private fun PixTransactionRow(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
-                imageVector = if (isReceived) Icons.Default.ArrowDownward else Icons.Default.ArrowUpward,
+                painter = painterResource(
+                    if (isReceived) R.drawable.ic_pix_received else R.drawable.ic_pix_sent
+                ),
                 contentDescription = null,
                 tint = color
             )
@@ -301,11 +307,11 @@ private fun PixTransactionRow(
             )
             if (canLinkDebt) {
                 IconButton(onClick = onLinkClick) {
-                    Icon(Icons.Default.Link, contentDescription = "Vincular à dívida")
+                    Icon(painterResource(R.drawable.ic_link), contentDescription = "Vincular à dívida")
                 }
             }
             IconButton(onClick = onDeleteClick) {
-                Icon(Icons.Default.Delete, contentDescription = "Excluir")
+                Icon(painterResource(R.drawable.ic_delete), contentDescription = "Excluir")
             }
         }
     }
