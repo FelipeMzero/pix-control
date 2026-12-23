@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PixControl — Finanças Offline com Pix e Dívidas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6fbf7;
+      --surface: #ffffff;
+      --surface-alt: #e9f5ee;
+      --primary: #006d4e;
+      --primary-container: #a7f3d0;
+      --on-primary-container: #002116;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #d7e5dd;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1512;
+        --surface: #18211c;
+        --surface-alt: #1f2d26;
+        --primary: #6cdaa9;
+        --primary-container: #005139;
+        --on-primary-container: #a7f3d0;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #2a3a31;
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 48px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.25rem;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: var(--primary);
+      display: grid;
+      place-items: center;
+      color: #fff;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+      margin-left: 20px;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 32px;
+      padding: 48px 36px;
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .pill {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 600;
+      font-size: 0.875rem;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 auto 28px;
+      font-size: 1.1rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 26px;
+      border-radius: 999px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .btn-primary { color: #003826; }
+    }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+    }
+
+    .card h3 {
+      margin-bottom: 8px;
+      font-size: 1.15rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .banks {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      text-align: center;
+    }
+
+    .bank-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .bank-chip {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-badge">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L17 7L14.5 9.5L12 7L9.5 9.5L7 7L12 2ZM12 22L7 17L9.5 14.5L12 17L14.5 14.5L17 17L12 22Z"/>
+          </svg>
+        </div>
+        PixControl
+      </div>
+      <nav class="nav-links">
+        <a href="https://github.com/FelipeMzero/pix-control">GitHub</a>
+        <a href="https://github.com/FelipeMzero/pix-control/releases">Releases</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <span class="pill">Open-Source • Zero Permissão de Internet</span>
+      <h1>Controle de Pix e Dívidas direto no seu Android</h1>
+      <p>
+        Monitora apenas notificações de envio e recebimento de Pix dos seus bancos com o mínimo de serviços em segundo plano, aliado a uma tela prática para controlar compras parceladas.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/FelipeMzero/pix-control/releases/latest/download/PixControl-release.apk">
+          Baixar APK (Release)
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/FelipeMzero/pix-control">
+          Ver Código-Fonte
+        </a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>Mínimo em Segundo Plano</h3>
+        <p>Usa exclusivamente o <code>NotificationListenerService</code> nativo, acordado sob demanda pelo Android apenas quando um banco envia notificação.</p>
+      </div>
+      <div class="card">
+        <h3>Apenas Envio e Recebimento Pix</h3>
+        <p>Ignora compras no cartão, propagandas e lembretes. Extrai valores, remetentes e destinatários com deduplicação automática.</p>
+      </div>
+      <div class="card">
+        <h3>Tela Completa de Dívidas</h3>
+        <p>Cadastre nome da dívida, loja, valor (parcela ou total), quantidade de vezes, qual parcela está e vencimento — com baixa vinculada ao Pix.</p>
+      </div>
+    </section>
+
+    <section class="banks">
+      <h3>Bancos Brasileiros Suportados</h3>
+      <div class="bank-list">
+        <span class="bank-chip">Nubank</span>
+        <span class="bank-chip">Banco Inter</span>
+        <span class="bank-chip">Itaú</span>
+        <span class="bank-chip">Bradesco</span>
+        <span class="bank-chip">Santander</span>
+        <span class="bank-chip">Banco do Brasil</span>
+        <span class="bank-chip">Caixa</span>
+        <span class="bank-chip">C6 Bank</span>
+        <span class="bank-chip">PicPay</span>
+        <span class="bank-chip">Mercado Pago</span>
+        <span class="bank-chip">Neon</span>
+        <span class="bank-chip">BTG Banking</span>
+      </div>
+    </section>
+
+    <footer>
+      PixControl • Open-Source • Feito com Kotlin, Jetpack Compose, Material You (Monet) e fonte Outfit.
+    </footer>
+  </div>
+</body>
+</html>
