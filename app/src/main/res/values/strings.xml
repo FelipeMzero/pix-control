@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">PixControl</string>
+    <string name="notification_listener_label">Leitor de Pix (PixControl)</string>
+</resources>
