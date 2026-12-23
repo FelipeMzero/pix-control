@@ -55,11 +55,11 @@ object PixNotificationParser {
     )
 
     private val counterpartyFromRegex = Regex(
-        """(?i)(?:de|por)\s+([A-Za-zÀ-ÖØ-öø-ÿ0-9 .'-]{2,50}?)(?:\s+(?:no valor|via|em|às|as|\.|!|$))"""
+        """(?i)\b(?:de|por)\s+([A-Za-zÀ-ÖØ-öø-ÿ0-9 .'-]{2,50}?)(?=\s+(?:no valor|via|em|às|as)\b|[.!?,]|$)"""
     )
 
     private val counterpartyToRegex = Regex(
-        """(?i)(?:para)\s+([A-Za-zÀ-ÖØ-öø-ÿ0-9 .'-]{2,50}?)(?:\s+(?:no valor|via|em|às|as|\.|!|$))"""
+        """(?i)\bpara\s+([A-Za-zÀ-ÖØ-öø-ÿ0-9 .'-]{2,50}?)(?=\s+(?:no valor|via|em|às|as)\b|[.!?,]|$)"""
     )
 
     fun parse(
@@ -113,7 +113,13 @@ object PixNotificationParser {
 
     private fun extractCounterparty(raw: String, type: PixType): String? {
         val regex = if (type == PixType.RECEIVED) counterpartyFromRegex else counterpartyToRegex
-        val match = regex.find(raw) ?: return null
+        val amountMatch = amountRegex.find(raw)
+        val searchArea = if (amountMatch != null && amountMatch.range.last + 1 < raw.length) {
+            raw.substring(amountMatch.range.last + 1)
+        } else {
+            raw
+        }
+        val match = regex.find(searchArea) ?: regex.find(raw) ?: return null
         val candidate = match.groupValues[1].trim().trimEnd('.', ',', '-', ' ')
         return candidate.takeIf {
             it.length >= 2 && !it.startsWith("R$", ignoreCase = true)
